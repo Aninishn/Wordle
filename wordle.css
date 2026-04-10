@@ -1,0 +1,151 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 24px 12px;
+}
+
+hr {
+  width: 360px;
+  max-width: 90vw;
+}
+
+#title {
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 8px 0;
+}
+
+#message {
+  height: 24px;
+  margin: 8px 0 12px;
+  font-weight: 700;
+}
+
+#board {
+  width: 356px;
+  height: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  user-select: none;
+}
+
+.tile {
+  border: 2px solid lightgray;
+  width: 60px;
+  height: 60px;
+  margin: 2.5px;
+
+  color: black;
+  font-size: 36px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+
+.tile.flipped{
+  animation: flip 0.6s ease;
+}
+
+@keyframes flip{
+  0%   { transform: rotateX(0deg); }
+  50%  { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.tile.filled {
+  border-color: #a0a0a0;
+}
+
+.correct {
+  background-color: #6aaa64;
+  color: white;
+  border-color: #6aaa64;
+}
+
+.present {
+  background-color: #c9b458;
+  color: white;
+  border-color: #c9b458;
+}
+
+.absent {
+  background-color: #787c7e;
+  color: white;
+  border-color: #787c7e;
+}
+
+/* Keyboard */
+#keyboard {
+  margin: 16px auto 0;
+  width: 420px;
+  max-width: 96vw;
+  user-select: none;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0;
+  gap: 6px;
+}
+
+.key {
+  border: 1px solid lightgray;
+  border-radius: 6px;
+  height: 44px;
+  min-width: 38px;
+  padding: 0 10px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+  background: #f4f4f4;
+}
+
+.key.wide {
+  min-width: 70px;
+}
+
+.key.correct {
+  background-color: #6aaa64;
+  color: white;
+  border-color: #6aaa64;
+}
+
+.key.present {
+  background-color: #c9b458;
+  color: white;
+  border-color: #c9b458;
+}
+
+.key.absent {
+  background-color: #787c7e;
+  color: white;
+  border-color: #787c7e;
+}
+
+/* Shake */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-10px); }
+  80% { transform: translateX(10px); }
+  100% { transform: translateX(0); }
+}
+
+.invalid-guess-shake {
+  animation: shake 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
